@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Banking Interface</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bank-container">
+    <h1>🏦 My Bank</h1>
+
+    <div class="balance-box">
+      <h2>Current Balance</h2>
+      <p id="balance">₹0</p>
+    </div>
+
+    <div class="transaction-box">
+      <input type="number" id="amount" placeholder="Enter amount">
+      <div class="buttons">
+        <button id="depositBtn">Deposit</button>
+        <button id="withdrawBtn">Withdraw</button>
+      </div>
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <script>
+    let balance = 0;
+
+    const balanceDisplay = document.getElementById("balance");
+    const amountInput = document.getElementById("amount");
+    const message = document.getElementById("message");
+
+    document.getElementById("depositBtn").addEventListener("click", () => {
+      const amount = parseFloat(amountInput.value);
+      if (isNaN(amount) || amount <= 0) {
+        message.textContent = "⚠️ Please enter a valid deposit amount.";
+        message.style.color = "red";
+        return;
+      }
+      balance += amount;
+      updateUI("Deposited ₹" + amount);
+    });
+
+    document.getElementById("withdrawBtn").addEventListener("click", () => {
+      const amount = parseFloat(amountInput.value);
+      if (isNaN(amount) || amount <= 200) {
+        message.textContent = "⚠️ Please enter a valid withdrawal amount.";
+        message.style.color = "red";
+        return;
+      }
+      if (amount > balance) {
+        message.textContent = "❌ Insufficient balance.";
+        message.style.color = "red";
+        return;
+      }
+      balance -= amount;
+      updateUI("Withdrew ₹" + amount);
+    });
+
+    function updateUI(msg) {
+      balanceDisplay.textContent = "₹" + balance.toFixed(2);
+      message.textContent = msg;
+      message.style.color = "green";
+      amountInput.value = "";
+    }
+  </script>
+</body>
+</html>
